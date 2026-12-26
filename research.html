@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research &amp; working artifacts — FastMesh Research Collective</title>
+  <meta name="description" content="Workstreams and public working artifacts of the FastMesh Research Collective: machine-checked Lean bounds, satellite/GNSS ground-motion verification, and open verification tooling.">
+  <meta name="theme-color" content="#123328">
+  <link rel="canonical" href="https://research.fastmesh.dev/research.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="FastMesh Research Collective — home">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#123328"/><g fill="none" stroke="#e8e2d2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7.5 31 13.7v12.6L20 32.5 9 26.3V13.7Z"/><path d="M20 7.5v12.6m0 0L31 13.7M20 20.1 9 13.7m11 6.4v12.4m0-12.4 11 6.2M20 20.1 9 26.3"/></g><g fill="#d98a4e"><circle cx="20" cy="7.5" r="2.3"/><circle cx="20" cy="20.1" r="2.3"/><circle cx="31" cy="13.7" r="1.9"/><circle cx="9" cy="26.3" r="1.9"/></g><g fill="#f5f2ea"><circle cx="31" cy="26.3" r="1.9"/><circle cx="9" cy="13.7" r="1.9"/><circle cx="20" cy="32.5" r="2.3"/></g></svg>
+        <span>FastMesh Research Collective<small>Independent · Computational · Open</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/research.html" aria-current="page">Research</a>
+        <a href="/people.html">People</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Research</p>
+        <h1>Research &amp; working artifacts.</h1>
+        <p class="lede">We organize around small, checkable questions. Each workstream below lists public artifacts with their license, date, and status. Everything listed here is a <strong>working artifact</strong> — source-available code, proofs, or analyses that have not been peer-reviewed — and is labelled as such.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="formal-heading" id="formal">
+      <div class="wrap">
+        <p class="section-kicker">Workstream 01 — Formal methods</p>
+        <h2 id="formal-heading">Machine-checked bounds and proof engineering.</h2>
+        <p class="section-intro">Can a lower bound in multilinear algebra be established in a proof assistant so completely that the only remaining trust base is the kernel? We build Lean 4 formalizations with explicit axiom audits and disclose their dependencies and prior art.</p>
+
+        <div class="artifact" id="mm345">
+          <div class="tag">Formal<br>methods</div>
+          <div>
+            <h3><code>mm345-rank-ge-39</code></h3>
+            <div class="meta"><span>Lean 4.36.0 · Mathlib · Apache-2.0</span><span>Published Dec 22, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>A machine-checked proof that the real bilinear tensor rank of multiplying a 3×3 matrix by a 3×5 matrix is at least 39 over every field — with no assumption on characteristic, finiteness, or algebraic closedness, including characteristic 2. The repository's audit file reports zero <code>sorry</code>, zero custom axioms, and lists the standard axioms used; it also discloses its dependency on prior work, notes that the formalization was produced with AI assistance under the direction of the maintainer, and states that no human mathematician has reviewed the proof.</p>
+            <a class="link" href="https://github.com/pjrpjr/mm345-rank-ge-39">Repository and audit trail →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="earth-heading" id="earth">
+      <div class="wrap">
+        <p class="section-kicker">Workstream 02 — Earth observation</p>
+        <h2 id="earth-heading">Geophysical signal checks on public data.</h2>
+        <p class="section-intro">Ground-motion claims should be reproducible from public records. We test whether free, zero-auth satellite radar and GNSS streams carry a clean enough signal to support or challenge local ground-motion narratives — and we publish the manifests so others can re-run the test.</p>
+
+        <div class="artifact" id="groundpulse">
+          <div class="tag">Earth<br>observation</div>
+          <div>
+            <h3><code>groundpulse</code></h3>
+            <div class="meta"><span>Python · MIT</span><span>Published Dec 21, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>A reproducible, zero-auth satellite InSAR and continuous GNSS ground-motion verifier. It asks whether public satellite radar and continuous GNSS can separate accelerating ground motion from stable bedrock noise without pretrained labels. The repository publishes the analysis manifests, their hashes, and a blind-tested split with sealed labels; its reported separation ratios are the artifact's own measurements, open to replication or refutation.</p>
+            <a class="link" href="https://github.com/pjrpjr/groundpulse">Repository and reproducible manifests →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tooling-heading" id="tooling">
+      <div class="wrap">
+        <p class="section-kicker">Workstream 03 — Verification tooling &amp; evidence audits</p>
+        <h2 id="tooling-heading">Small tools that check claims and fail closed.</h2>
+        <p class="section-intro">Generic claim-checking is where most automation quietly overstates itself. We build narrow, dependency-light verifiers and public-record audits in which each check states its inputs, its decision rule, and where it stops.</p>
+
+        <div class="artifact" id="sovereign-verify-mcp">
+          <div class="tag">Verification<br>tooling</div>
+          <div>
+            <h3><code>sovereign-verify-mcp</code></h3>
+            <div class="meta"><span>Python (stdlib only) · MIT</span><span>First published Dec 6, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>A zero-dependency, pure Python standard-library Model Context Protocol server exposing deterministic, fail-closed verification and regulatory compliance tools over stdio and streamable HTTP. Because it has no third-party dependencies, the verification logic can be read and re-run offline in seconds.</p>
+            <a class="link" href="https://github.com/pjrpjr/sovereign-verify-mcp">Repository and tool list →</a>
+          </div>
+        </div>
+
+        <div class="artifact" id="weighbridge">
+          <div class="tag">Audit<br>desk</div>
+          <div>
+            <h3><code>weighbridge</code></h3>
+            <div class="meta"><span>Independent audit</span><span>Published Dec 22, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>The Inference Weighbridge: independent, reproducible audits of LLM API routes and bills. The project documents its comparison methodology and published evidence on its own site rather than relying on vendor summaries.</p>
+            <a class="link" href="https://github.com/pjrpjr/weighbridge">Repository →</a> &nbsp;·&nbsp; <a class="link" href="https://weighbridge.fastmesh.dev">Live audit desk →</a>
+          </div>
+        </div>
+
+        <div class="artifact" id="tracelock">
+          <div class="tag">Forensic<br>check</div>
+          <div>
+            <h3><code>tracelock-llp-forensics</code></h3>
+            <div class="meta"><span>Python · zero dependencies</span><span>Published Dec 18, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>A pre-audit screener for aviation life-limited-part traceability: it checks Back-to-Birth and CSC records and screens for fuzzy homoglyph mismatches against the referenced airworthiness material. It is a triage aid for human auditors, not an airworthiness determination.</p>
+            <a class="link" href="https://github.com/pjrpjr/tracelock-llp-forensics">Repository →</a>
+          </div>
+        </div>
+
+        <div class="artifact" id="ieepa">
+          <div class="tag">Public<br>records</div>
+          <div>
+            <h3><code>ieepa-tariff-refund-tracker</code></h3>
+            <div class="meta"><span>Python · CSV · SEC filings</span><span>Published Dec 9, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>A source-linked trace of 18 observations of IEEPA tariff refunds across four companies in SEC filings, including an October collection tied to a September receivable. Each observation ships with the source link and extraction code needed to re-derive it.</p>
+            <a class="link" href="https://github.com/pjrpjr/ieepa-tariff-refund-tracker">Repository and dataset →</a>
+          </div>
+        </div>
+
+        <div class="artifact" id="spain-art14">
+          <div class="tag">Public<br>records</div>
+          <div>
+            <h3><code>eu-state-aid-spain-art14-audit</code></h3>
+            <div class="meta"><span>Open-source verification brief</span><span>Published Dec 18, 2026</span><span class="badge warn">Working artifact · not peer-reviewed</span></div>
+            <p>An open-source public-record verification brief comparing a Spanish BDNS Article 14 GBER cluster against the European Commission's State Aid register and Sentinel-2 imagery. The brief is explicit that it makes no finding of breach; it documents what the public registers do and do not show.</p>
+            <a class="link" href="https://github.com/pjrpjr/eu-state-aid-spain-art14-audit">Repository and brief →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="artifacts-heading" id="artifacts">
+      <div class="wrap">
+        <p class="section-kicker">Index</p>
+        <h2 id="artifacts-heading">All public working artifacts.</h2>
+        <p class="section-intro">Seven artifacts across three workstreams, all published in December 2026. Status for every entry: working artifact, not peer-reviewed.</p>
+        <div class="grid">
+          <article class="card"><span class="num">01 / FORMAL METHODS</span><h3>mm345-rank-ge-39</h3><p>Machine-checked Lean 4 proof of a 3×3-by-3×5 matrix-multiplication rank lower bound over every field.</p><a class="more" href="https://github.com/pjrpjr/mm345-rank-ge-39">Repository</a></article>
+          <article class="card"><span class="num">02 / EARTH OBSERVATION</span><h3>groundpulse</h3><p>Reproducible satellite InSAR + continuous GNSS ground-motion verifier with sealed manifests.</p><a class="more" href="https://github.com/pjrpjr/groundpulse">Repository</a></article>
+          <article class="card"><span class="num">03 / VERIFICATION TOOLING</span><h3>sovereign-verify-mcp</h3><p>Zero-dependency Python stdlib MCP server with deterministic, fail-closed compliance and FinOps verifiers.</p><a class="more" href="https://github.com/pjrpjr/sovereign-verify-mcp">Repository</a></article>
+          <article class="card"><span class="num">04 / AUDIT DESK</span><h3>weighbridge</h3><p>Independent, reproducible audits of LLM API routes and bills.</p><a class="more" href="https://github.com/pjrpjr/weighbridge">Repository</a></article>
+          <article class="card"><span class="num">05 / FORENSIC CHECK</span><h3>tracelock-llp-forensics</h3><p>Aviation life-limited-part traceability and homoglyph pre-audit screener.</p><a class="more" href="https://github.com/pjrpjr/tracelock-llp-forensics">Repository</a></article>
+          <article class="card"><span class="num">06 / PUBLIC RECORDS</span><h3>ieepa-tariff-refund-tracker</h3><p>18 source-linked IEEPA tariff refund observations from SEC filings, with CSV and code.</p><a class="more" href="https://github.com/pjrpjr/ieepa-tariff-refund-tracker">Repository</a></article>
+          <article class="card"><span class="num">07 / PUBLIC RECORDS</span><h3>eu-state-aid-spain-art14-audit</h3><p>Public-record verification brief comparing BDNS, the EU State Aid register, and Sentinel-2 imagery.</p><a class="more" href="https://github.com/pjrpjr/eu-state-aid-spain-art14-audit">Repository</a></article>
+        </div>
+
+        <p class="note"><strong>Status and limits.</strong> None of the seven artifacts has been peer-reviewed. Repositories carry their own licenses and limitations; some have no declared license, in which case default copyright applies. Nothing here is legal, medical, investment, or airworthiness advice.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="next-heading">
+      <div class="wrap split">
+        <div>
+          <p class="section-kicker">Open questions</p>
+          <h2 id="next-heading">What we are asking next.</h2>
+        </div>
+        <div>
+          <p><strong>Replication.</strong> Can an independent party re-run the Lean build and the groundpulse manifests from a clean environment and obtain the same results? We are looking for reviewers willing to try and report back.</p>
+          <p><strong>Adversarial checks.</strong> Where do our deterministic verifiers fail open, and what inputs break them? Negative results are welcome.</p>
+          <p><strong>Small collaborations.</strong> We are open to joint work on checkable questions with a public deliverable. Write to <a href="mailto:research@research.fastmesh.dev">research@research.fastmesh.dev</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="foot-brand">FastMesh Research Collective</div>
+        <p>An independent, volunteer-led computational research collective. We publish working artifacts in the open and state their limits plainly.</p>
+        <p><strong>Transparency note.</strong> FSRC is not a university, a degree-granting institution, or a registered charity/non-profit entity. No academic degrees, titles, or institutional affiliations are claimed unless explicitly stated. Our public outputs to date are working artifacts, not peer-reviewed publications.</p>
+      </div>
+      <div>
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/research.html">Research</a>
+          <a href="/people.html">People</a>
+          <a href="/contact.html">Contact</a>
+          <a href="https://github.com/pjrpjr">GitHub</a>
+        </nav>
+        <p class="legal">© 2026 FastMesh Research Collective · research.fastmesh.dev</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
